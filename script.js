@@ -112,23 +112,20 @@
     musicLabel.textContent = playing ? "توقف موسیقی" : "پخش موسیقی";
   };
 
-  const startMusic = async (showMissingHint = false) => {
-    if (!bgMusic) return;
+  const startMusic = async () => {
+    if (!bgMusic || musicToggle.hidden) return;
     try {
       bgMusic.volume = 0.65;
       await bgMusic.play();
       setMusicUI(true);
     } catch {
       setMusicUI(false);
-      if (showMissingHint) {
-        showToast("فایل music.mp3 در پوشه پروژه پیدا نشد.");
-      }
     }
   };
 
   musicToggle.addEventListener("click", () => {
     if (bgMusic.paused) {
-      startMusic(true);
+      startMusic();
     } else {
       bgMusic.pause();
       setMusicUI(false);
@@ -136,10 +133,13 @@
   });
 
   bgMusic.addEventListener("ended", () => setMusicUI(false));
+  bgMusic.addEventListener("error", () => {
+    musicToggle.hidden = true;
+  });
 
   const openEnvelope = () => {
     playGentleChime();
-    startMusic(false);
+    startMusic();
     envelopeStage.classList.add("is-leaving");
     setTimeout(() => {
       envelopeStage.hidden = true;

@@ -106,27 +106,46 @@
     }
   };
 
+  let userPausedMusic = false;
+
   const setMusicUI = (playing) => {
     musicToggle.classList.toggle("is-playing", playing);
     musicToggle.setAttribute("aria-pressed", String(playing));
     musicLabel.textContent = playing ? "توقف موسیقی" : "پخش موسیقی";
   };
 
+  const removeAutoplayUnlock = () => {
+    ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+      document.removeEventListener(evt, unlockAutoplay);
+    });
+  };
+
   const startMusic = async () => {
-    if (!bgMusic || musicToggle.hidden) return;
+    if (!bgMusic || musicToggle.hidden) return false;
     try {
       bgMusic.volume = 0.65;
       await bgMusic.play();
       setMusicUI(true);
+      removeAutoplayUnlock();
+      return true;
     } catch {
       setMusicUI(false);
+      return false;
     }
   };
 
+  function unlockAutoplay(e) {
+    if (userPausedMusic) return;
+    if (e && musicToggle.contains(e.target)) return;
+    startMusic();
+  }
+
   musicToggle.addEventListener("click", () => {
     if (bgMusic.paused) {
+      userPausedMusic = false;
       startMusic();
     } else {
+      userPausedMusic = true;
       bgMusic.pause();
       setMusicUI(false);
     }
@@ -135,6 +154,16 @@
   bgMusic.addEventListener("ended", () => setMusicUI(false));
   bgMusic.addEventListener("error", () => {
     musicToggle.hidden = true;
+    removeAutoplayUnlock();
+  });
+
+  // Attempt immediate autoplay; if browser blocks it, unlock on first interaction anywhere
+  startMusic().then((started) => {
+    if (!started && !userPausedMusic) {
+      ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+        document.addEventListener(evt, unlockAutoplay, { passive: true });
+      });
+    }
   });
 
   const openEnvelope = () => {

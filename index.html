@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>روز پدر مبارک — تقدیم با عشق و احترام</title>
+  <meta name="description" content="پیام و یادگاری روز پدر، تقدیم با احترام و عشق به پدرهای عزیز و تکیه‌گاه خانواده." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#letter-content">رفتن به متن پیام</a>
+
+  <!-- Background Music (place your file as music.mp3 in this folder) -->
+  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
+  <button id="music-toggle" class="music-toggle no-print" type="button" aria-pressed="false" aria-label="پخش یا قطع موسیقی">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span id="music-label">پخش موسیقی</span>
+  </button>
+
+  <!-- Ambient artwork backdrop (used softly behind the unfolded letter) -->
+  <div class="ambient-art" id="ambient-art" aria-hidden="true">
+    <img src="bg.jpg" alt="" />
+  </div>
+
+  <!-- Opening Hero Stage -->
+  <section id="envelope-stage" class="hero-stage" aria-label="ورود به پیام روز پدر">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">به مناسبت روز پدر</p>
+        <h1 class="hero-title">سایه‌تان مستدام</h1>
+        <p class="hero-lead">
+          یک یادگاری کوچک و صمیمی، تقدیم با عشق و احترام به تکیه‌گاه‌های آرام و بزرگوارِ زندگی ما.
+        </p>
+
+        <div class="hero-actions">
+          <button id="open-envelope-btn" class="primary-btn hero-btn" type="button">
+            گشودن نامهٔ قدردانی
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-art-wrap" aria-hidden="true">
+        <div class="hero-art-frame">
+          <img src="bg.jpg" alt="" class="hero-art-img" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Unfolded Tribute Card -->
+  <main id="letter-content" class="card-stage" hidden>
+    <div class="card-toolbar no-print">
+      <button id="replay-btn" class="tool-btn" type="button">
+        بازگشت به صفحه اول
+      </button>
+      <div class="toolbar-actions">
+        <button id="customize-btn" class="tool-btn" type="button">
+          شخصی‌سازی نام
+        </button>
+        <button id="print-btn" class="tool-btn" type="button">
+          چاپ / PDF
+        </button>
+      </div>
+    </div>
+
+    <article class="keepsake-paper" id="keepsake-paper">
+      <header class="letter-header">
+        <div class="shamseh-mark" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="44" height="44" fill="none">
+            <path d="M40 6 L48 22 L66 18 L58 34 L74 40 L58 46 L66 62 L48 58 L40 74 L32 58 L14 62 L22 46 L6 40 L22 34 L14 18 L32 22 Z" stroke="currentColor" stroke-width="1.3" />
+            <circle cx="40" cy="40" r="11" stroke="currentColor" stroke-width="1.3" />
+            <circle cx="40" cy="40" r="3" fill="currentColor" />
+          </svg>
+        </div>
+        <p class="header-salutation" id="recipient-display">پدرِ عزیز و بزرگوار</p>
+        <h2 class="header-title">سایه‌تان مستدام، روزتان مبارک</h2>
+        <div class="brass-rule" aria-hidden="true"></div>
+      </header>
+
+      <!-- Main Heartfelt Letter -->
+      <section class="letter-body" aria-label="متن اصلی قدردانی">
+        <p class="lead-paragraph">
+          گاهی برای تشکر از بزرگیِ بعضی آدم‌ها، همهٔ کلمات کم می‌آیند. پدرهایی که بی‌ادعا تکیه‌گاه می‌مانند، بارها را بی‌صدا بر دوش می‌کشند و آرامش خانه را با حضور و وقار خود می‌سازند.
+        </p>
+        <p>
+          امروز بهانهٔ خوبی است تا از صمیم قلب بگویم بودنتان در زندگی ما یکی از بزرگ‌ترین نعمت‌هاست. از تمام راهنمایی‌های آرام، صبر، بزرگواری و محبتی که بی‌چشم‌داشت نثارمان کرده‌اید، بی‌نهایت سپاسگزارم.
+        </p>
+        <p>
+          آرزوی من در این روز، چیزی نیست جز تندرستیِ همیشگی، دلِ آرام، و لحظه‌هایی پر از لبخند و شادی در کنار عزیزانتان. روز پدر بر شما مبارک باد.
+        </p>
+        <p class="custom-note" id="custom-note-display" hidden></p>
+      </section>
+
+      <!-- Signature -->
+      <div class="signature-block">
+        <p class="sig-closing">با احترام و عشق فراوان،</p>
+        <p class="sig-name" id="sender-display">فرزند شما</p>
+      </div>
+
+      <div class="section-divider" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <!-- Quiet Tribute Pillars -->
+      <section class="pillars-section" aria-label="ویژگی‌های ماندگار شما">
+        <h3 class="section-heading">سه یادگار همیشگی شما</h3>
+        <div class="pillars-grid">
+          <div class="pillar">
+            <h4 class="pillar-title">تکیه‌گاهِ آرام</h4>
+            <p class="pillar-desc">حضورتان در روزهای سخت، دلگرمیِ بی‌حرف و اطمینان‌بخشی است که هیچ چیز جایش را نمی‌گیرد.</p>
+          </div>
+          <div class="pillar">
+            <h4 class="pillar-title">بزرگواری و صبر</h4>
+            <p class="pillar-desc">یاد گرفته‌ایم که با آرامش گوش بدهیم، درست تصمیم بگیریم و قدر آرامش خانواده را بدانیم.</p>
+          </div>
+          <div class="pillar">
+            <h4 class="pillar-title">گرمای خانه</h4>
+            <p class="pillar-desc">لبخند، خیرخواهی و مهر شما ریشه‌ای است که خانه و جمع ما روی آن استوار مانده است.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <!-- Blessing Carousel -->
+      <section class="blessing-section" aria-label="دعاها و جملات نیکو">
+        <blockquote class="blessing-quote" id="blessing-text">
+          «سلامتی‌تان پایدار، دل‌تان روشن و قدم‌هایتان همیشه استوار باد.»
+        </blockquote>
+        <div class="blessing-controls no-print">
+          <button id="prev-blessing" class="circle-btn" type="button" aria-label="جمله قبلی">قبلی</button>
+          <span id="blessing-counter" class="blessing-counter">۱ از ۴</span>
+          <button id="next-blessing" class="circle-btn" type="button" aria-label="جمله بعدی">بعدی</button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="card-footer">
+        <p class="footer-note">تقدیم‌شده با عشق، احترام و آرزوی بهترین‌ها برای شما</p>
+        <div class="footer-actions no-print">
+          <button id="copy-msg-btn" class="primary-btn" type="button">کپی متن تبریک برای ارسال</button>
+          <button id="copy-link-btn" class="secondary-btn" type="button">کپی لینک اختصاصی</button>
+        </div>
+        <p id="action-toast" class="action-toast" role="status" aria-live="polite"></p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Customize Modal -->
+  <div id="customize-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">شخصی‌سازی کارت قبل از ارسال</h3>
+        <button id="close-modal-btn" class="tool-btn" type="button" aria-label="بستن پنجره">بستن</button>
+      </div>
+      <p class="modal-intro">می‌توانید این کارت را همین‌طور عمومی بفرستید، یا نام خودتان و یک جملهٔ کوتاه اضافه کنید و لینک اختصاصی بگیرید.</p>
+
+      <form id="customize-form" class="modal-form">
+        <label for="input-recipient">عنوان خطاب (اختیاری)</label>
+        <input id="input-recipient" type="text" placeholder="مثلاً: پدرِ عزیز و بزرگوار" maxlength="60" />
+
+        <label for="input-sender">امضای پایانی (نام شما)</label>
+        <input id="input-sender" type="text" placeholder="مثلاً: علی و سارا" maxlength="60" />
+
+        <label for="input-note">یادداشت کوتاه اضافه (اختیاری)</label>
+        <textarea id="input-note" rows="3" placeholder="مثلاً: خیلی ممنون که همیشه پشتیبان ما هستید." maxlength="240"></textarea>
+
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn">ذخیره و اعمال روی کارت</button>
+          <button type="button" id="reset-customize-btn" class="secondary-btn">بازگشت به حالت پیش‌فرض</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
